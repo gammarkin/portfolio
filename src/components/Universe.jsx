@@ -12,12 +12,12 @@ export default function Universe() {
 
   return (
     <section className='universe__container' id='universe'>
-      <div className='universe__controls'>
+      <div className='universe__controls' data-reveal>
         <ModeTabs />
         <SkillFilter />
       </div>
 
-      <div className='universe__view'>
+      <div className='universe__view' data-reveal style={{ '--delay': '0.1s' }}>
         <div className='universe__layer' hidden={mode !== 'map'}>
           <Suspense fallback={<div className='universe__loading'>Loading the universe...</div>}>
             <Galaxy active={mode === 'map'} />

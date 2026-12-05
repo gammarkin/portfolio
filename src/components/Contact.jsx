@@ -5,7 +5,7 @@ import githubIcon from '../assets/images/github-sign.png'
 
 export default function Contact() {
   return (
-    <section className='contact__container' id='contact'>
+    <section className='contact__container' id='contact' data-reveal>
       <span className='contact__msg'>Interested in embarking on this journey?</span>
 
       <span className='contact__msg'>

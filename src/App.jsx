@@ -6,8 +6,11 @@ import Universe from './components/Universe'
 import Stations from './components/Stations'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import useReveal from './utils/useReveal'
 
 export default function App() {
+  useReveal()
+
   return (
     <GalaxyProvider>
       <Header />

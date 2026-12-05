@@ -1,6 +1,8 @@
 @use 'config' as *;
 
 .logbook__container {
+	max-width: 76rem;
+	margin: 0 auto;
 	height: 100%;
 	overflow-y: auto;
 	padding: 1.5rem;
