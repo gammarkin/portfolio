@@ -1,23 +1,25 @@
-%intro__message {
-	font-family: $dev-font;
-	font-size: 3rem;
-}
+@use 'config' as *;
 
-%scroll_component {
-	height: 100vh;
-	scroll-snap-type: y mandatory;
-	scroll-behavior: smooth;
-	scrollbar-width: none;
-	overflow-y: auto;
+@mixin section {
+	max-width: 76rem;
+	margin: 0 auto;
+	padding: 5rem 2rem;
 
-	&::-webkit-scrollbar {
-		display: none;
+	@media screen and (max-width: $mobile) {
+		padding: 3.5rem 1.25rem;
 	}
 }
 
-%planet_text {
-	font-family: $dev-font;
-	font-size: 1.5rem;
-	color: $black-900;
-	text-align: center;
+@mixin card {
+	background-color: $space-700;
+	border: 1px solid $orbit-500;
+	border-radius: 1rem;
+}
+
+@mixin chip {
+	font-size: 0.75rem;
+	padding: 0.3rem 0.55rem;
+	border-radius: 0.4rem;
+	background-color: $space-600;
+	color: $violet-f;
 }

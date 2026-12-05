@@ -1,6 +1,76 @@
-.main__component {
-	@extend %scroll_component;
-	background-image: url('../assets/textures/papers.co-sa79-wallpaper-space-blue-blur-36-3840x2400-4k-wallpaper.jpg');
-	background-size: cover;
-	background-position: center;
+@use 'config' as *;
+@use 'mixins' as *;
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	background: radial-gradient(circle at 30% 20%, #1a1f45 0%, $space-900 55%) fixed;
+	color: $white-f400;
+	font-family: $dev-font;
+	line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid $gold-f;
+	outline-offset: 2px;
+}
+
+.section__tag {
+	display: block;
+	font-size: 0.8rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: $gold-f;
+	margin-bottom: 0.75rem;
+}
+
+.section__title {
+	font-family: $title-font;
+	font-size: clamp(2rem, 4vw, 2.8rem);
+	font-weight: 700;
+	line-height: 1.1;
+	margin-bottom: 1rem;
+}
+
+.section__text {
+	color: $muted-f300;
+	max-width: 48rem;
+	margin-bottom: 2rem;
+}
+
+.tech__chip {
+	@include chip;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border-radius: 0.5rem;
+	border: 1px solid $line-400;
+	color: $white-f400;
+
+	&:hover {
+		border-color: $gold-f;
+	}
+
+	&--primary {
+		background-color: $attack-f;
+		border-color: $attack-f;
+	}
 }
