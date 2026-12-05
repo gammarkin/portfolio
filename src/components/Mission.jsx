@@ -3,15 +3,13 @@ import React from 'react'
 export default function Mission({ mission, dim }) {
   return (
     <article className={`mission__container ${dim ? 'mission__container--dim' : ''}`}>
-      <div className='mission__top'>
-        <h4 className='mission__title'>{mission.title}</h4>
-        {mission.role && <span className='mission__role'>{mission.role}</span>}
-      </div>
-      {mission.problem && (
-        <p className='mission__line'><span className='mission__key'>Problem:</span> {mission.problem}</p>
-      )}
-      <p className='mission__line'><span className='mission__key'>My part:</span> {mission.part}</p>
-      {mission.result && <p className='mission__result'>{mission.result}</p>}
+      <h4 className='mission__title'>{mission.title}</h4>
+      <p className='mission__text'>{mission.text}</p>
+      <ul className='mission__keywords'>
+        {mission.keywords.map((keyword) => (
+          <li key={keyword} className='mission__keyword'>{keyword}</li>
+        ))}
+      </ul>
     </article>
   )
 }

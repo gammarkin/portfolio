@@ -10,10 +10,7 @@ export default function Introduction() {
         <br />
         and an otherworldly creativity.
       </h1>
-      <p className='intro__text'>
-        Full-stack engineer focused on Node.js and TypeScript back ends, system integrations and applied AI.
-        Every planet below is a project. Every station is a role I held.
-      </p>
+      <p className='intro__text'>Full-stack engineer. Integrations, Node.js, TypeScript and applied AI.</p>
     </section>
   )
 }

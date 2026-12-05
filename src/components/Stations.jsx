@@ -8,9 +8,7 @@ export default function Stations() {
     <section className='stations__container' id='experience'>
       <span className='section__tag'>Space stations</span>
       <h2 className='section__title'>{yearsOfExperience()}+ years of missions</h2>
-      <p className='section__text'>
-        Every role is a station on the route. Missions tell the problem, my part and the result, without private code or client data.
-      </p>
+      <p className='section__text'>Every role is a station on the route.</p>
 
       <ol className='route__container'>
         {experience.map((station) => (

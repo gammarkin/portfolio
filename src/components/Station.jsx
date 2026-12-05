@@ -14,7 +14,6 @@ export default function Station({ station }) {
           <span className='station__period' style={{ color: station.color }}>{station.period}</span>
           <h3 className='station__name'>{station.name}</h3>
           <span className='station__role'>{station.role}</span>
-          <span className='station__summary'>{station.summary}</span>
         </div>
         <ul className='station__tech'>
           {station.tech.map((tech) => (

@@ -8,9 +8,7 @@ export default function ProjectPanel() {
     return (
       <aside className='panel__container panel__container--empty'>
         <span className='panel__kind'>Ready for launch</span>
-        <p className='panel__description'>
-          Pick a planet to open its project, or choose a technology to light up its constellation.
-        </p>
+        <p className='panel__description'>Pick a planet or a technology.</p>
       </aside>
     )
   }
