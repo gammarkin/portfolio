@@ -4,7 +4,6 @@ import Header from './components/Header'
 import Introduction from './components/Introduction'
 import Universe from './components/Universe'
 import Stations from './components/Stations'
-import About from './components/About'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
@@ -16,7 +15,6 @@ export default function App() {
         <Introduction />
         <Universe />
         <Stations />
-        <About />
         <Contact />
       </main>
       <Footer />

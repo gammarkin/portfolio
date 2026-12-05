@@ -4,7 +4,6 @@ import career from '../data/career'
 const links = [
   { href: '#universe', label: 'Projects' },
   { href: '#experience', label: 'Experience' },
-  { href: '#about', label: 'About' },
 ]
 
 export default function Header() {
