@@ -64,7 +64,7 @@ export default function useSectionScroll() {
     }
 
     const onTouchStart = (event) => {
-      touchStart = event.touches[0].clientY
+      touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY }
     }
 
     const onTouchMove = (event) => {
@@ -72,7 +72,9 @@ export default function useSectionScroll() {
         if (locked) event.preventDefault()
         return
       }
-      const delta = touchStart - event.touches[0].clientY
+      const delta = touchStart.y - event.touches[0].clientY
+      const sideways = Math.abs(touchStart.x - event.touches[0].clientX)
+      if (sideways > Math.abs(delta)) return
       if (Math.abs(delta) < 30) {
         if (current() < 2) event.preventDefault()
         return

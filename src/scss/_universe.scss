@@ -6,20 +6,39 @@
 	display: flex;
 	flex-direction: column;
 	min-height: calc(100svh - 4rem);
-	padding-top: 1.5rem;
-	padding-bottom: 1.25rem;
+	padding-top: 0;
+	padding-bottom: 0;
 	box-sizing: border-box;
 
-	> .cue__container {
-		margin-top: 1.25rem;
-	}
-
 	.universe__controls {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 15;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 1rem;
-		margin-bottom: 1.25rem;
+		padding: 1.5rem max(2rem, calc(50vw - 36rem)) 3rem;
+		background: linear-gradient(to bottom, rgba($space-900, 0.85), rgba($space-900, 0));
+		pointer-events: none;
+
+		> * {
+			pointer-events: auto;
+		}
+
+		@media screen and (max-width: $mobile) {
+			padding: 1rem 1.25rem 2.5rem;
+		}
+	}
+
+	.universe__view > .cue__container {
+		position: absolute;
+		left: 50%;
+		bottom: 1rem;
+		z-index: 15;
+		transform: translateX(-50%);
 	}
 
 	.universe__view {
@@ -30,9 +49,8 @@
 		min-height: 22rem;
 		margin-left: calc(50% - 50vw);
 		overflow: hidden;
+		border: 0;
 		border-radius: 0;
-		border-left: 0;
-		border-right: 0;
 		background-color: rgba($space-800, 0.6);
 
 	}
@@ -49,7 +67,7 @@
 	.universe__hint {
 		position: absolute;
 		left: 50%;
-		bottom: 1.25rem;
+		bottom: 6.5rem;
 		transform: translateX(-50%);
 		display: flex;
 		align-items: center;
@@ -85,7 +103,8 @@
 	gap: 0.3rem;
 	padding: 0.25rem;
 	border-radius: 0.75rem;
-	background-color: $space-700;
+	background-color: rgba($space-700, 0.8);
+	backdrop-filter: blur(4px);
 
 	.tabs__tab {
 		min-height: 2.75rem;
@@ -102,24 +121,39 @@
 }
 
 .filter__container {
+	flex: 1 1 0;
+	min-width: 0;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.4rem;
+	overflow-x: auto;
+	scrollbar-width: none;
+	mask-image: linear-gradient(to right, #000 92%, transparent);
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	@media screen and (max-width: $mobile) {
+		flex-basis: 100%;
+	}
 
 	.filter__label {
+		flex: none;
 		font-size: 0.8rem;
 		color: $quiet-f200;
 		margin-right: 0.25rem;
 	}
 
 	.filter__skill {
+		flex: none;
 		min-height: 2.5rem;
 		padding: 0 0.8rem;
 		font-size: 0.8rem;
 		border-radius: 999px;
 		border: 1px solid $line-400;
-		background: none;
+		background-color: rgba($space-900, 0.55);
+		backdrop-filter: blur(4px);
 
 		&--active {
 			background-color: $gold-f;
