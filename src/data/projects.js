@@ -87,18 +87,6 @@ const projects = [
     code: 'https://github.com/gammarkin/dicey',
   },
   {
-    id: 'vigenyg',
-    name: 'Vigenyg',
-    year: 2023,
-    kind: 'Web',
-    color: '#6549c0',
-    size: 0.8,
-    orbit: 2,
-    description: 'Vigenère cipher playground.',
-    tech: ['React', 'JavaScript'],
-    code: 'https://github.com/gammarkin/vigenyg',
-  },
-  {
     id: 'portfolio-v1',
     name: 'Portfolio v1',
     year: 2023,
