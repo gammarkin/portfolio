@@ -11,14 +11,9 @@ export default function Station({ station }) {
     <article className='station__container' id={`station-${station.id}`}>
       <header className='station__header'>
         <div className='station__identity'>
-          <span className='station__icon' style={{ background: station.color }} />
-          <div>
-            <h3 className='station__name'>{station.company}</h3>
-            {station.roles.map((role) => (
-              <span key={role.title} className='station__role'>{role.title} · {role.period}</span>
-            ))}
-            <span className='station__summary'>{station.summary}</span>
-          </div>
+          <span className='station__period' style={{ color: station.color }}>{station.period}</span>
+          <h3 className='station__name'>{station.name}</h3>
+          <span className='station__role'>{station.role}</span>
         </div>
         <ul className='station__tech'>
           {station.tech.map((tech) => (

@@ -6,14 +6,13 @@ import useGalaxy from '../utils/useGalaxy'
 
 const entries = [
   ...projects.map((project) => ({ type: 'planet', key: project.id, year: project.year, item: project })),
-  ...experience.flatMap((station) => station.roles.map((role) => ({
+  ...experience.map((station) => ({
     type: 'station',
-    key: `${station.id}-${role.title}`,
-    year: Math.floor(role.from),
-    order: role.from,
+    key: station.id,
+    year: Math.floor(station.from),
+    order: station.from,
     item: station,
-    role,
-  }))),
+  })),
 ]
 
 const years = [...new Set(entries.map(({ year }) => year))].sort((a, b) => b - a)
@@ -30,7 +29,7 @@ export default function Logbook() {
             {entries
               .filter((entry) => entry.year === year)
               .sort((a, b) => (b.order || b.year) - (a.order || a.year))
-              .map(({ type, key, item, role }) => (
+              .map(({ type, key, item }) => (
                 <li key={key} className={`logbook__entry ${uses(item, skill) ? '' : 'logbook__entry--dim'}`}>
                   {type === 'planet' ? (
                     <button
@@ -45,8 +44,8 @@ export default function Logbook() {
                   ) : (
                     <a className='logbook__station' href={`#station-${item.id}`}>
                       <span className='logbook__square' style={{ background: item.color }} />
-                      <span className='logbook__name'>{item.company}</span>
-                      <span className='logbook__meta'>station · {role.title} · {role.period}</span>
+                      <span className='logbook__name'>{item.name}</span>
+                      <span className='logbook__meta'>station · {item.role} · {item.period}</span>
                     </a>
                   )}
                 </li>
