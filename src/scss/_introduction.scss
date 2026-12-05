@@ -3,7 +3,21 @@
 
 .intro__container {
 	@include section;
-	padding-bottom: 2rem;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: calc(100svh - 4rem);
+	padding-bottom: 7rem;
+	box-sizing: border-box;
+	scroll-snap-align: start;
+
+	.cue__container {
+		position: absolute;
+		left: 50%;
+		bottom: 1.5rem;
+		transform: translateX(-50%);
+	}
 
 	.intro__tag {
 		display: block;

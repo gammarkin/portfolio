@@ -3,8 +3,17 @@
 
 .universe__container {
 	@include section;
-	padding-top: 1rem;
-	padding-bottom: 2rem;
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100svh - 4rem);
+	padding-top: 1.5rem;
+	padding-bottom: 1.25rem;
+	box-sizing: border-box;
+	scroll-snap-align: start;
+
+	> .cue__container {
+		margin-top: 1.25rem;
+	}
 
 	.universe__controls {
 		display: flex;
@@ -17,8 +26,9 @@
 	.universe__view {
 		@include card;
 		position: relative;
+		flex: 1 1 auto;
 		width: 100vw;
-		height: min(46rem, 85vh);
+		min-height: 22rem;
 		margin-left: calc(50% - 50vw);
 		overflow: hidden;
 		border-radius: 0;
@@ -26,14 +36,11 @@
 		border-right: 0;
 		background-color: rgba($space-800, 0.6);
 
-		@media screen and (max-width: $mobile) {
-			height: 28rem;
-		}
 	}
 
 	.universe__layer {
-		position: relative;
-		height: 100%;
+		position: absolute;
+		inset: 0;
 
 		&[hidden] {
 			display: none;

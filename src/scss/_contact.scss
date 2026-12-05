@@ -5,7 +5,11 @@
 	@include section;
 	display: flex;
 	flex-direction: column;
+	justify-content: center;
 	align-items: center;
+	min-height: calc(100svh - 9rem);
+	box-sizing: border-box;
+	scroll-snap-align: end;
 	text-align: center;
 
 	.contact__msg {

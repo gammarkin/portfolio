@@ -1,0 +1,84 @@
+@use 'config' as *;
+
+.cue__container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.5rem;
+	width: max-content;
+	margin: 0 auto;
+	color: $quiet-f200;
+	font-size: 0.7rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	transition: color 0.3s ease;
+
+	&:hover {
+		color: $gold-f;
+	}
+
+	.cue__track {
+		position: relative;
+		width: 1.5rem;
+		height: 3.5rem;
+
+		&::before {
+			content: '';
+			position: absolute;
+			left: 50%;
+			top: 0;
+			bottom: 0;
+			border-left: 2px dashed $orbit-500;
+		}
+	}
+
+	.cue__planet {
+		position: absolute;
+		left: 50%;
+		top: 0;
+		width: 0.6rem;
+		height: 0.6rem;
+		margin-left: calc(-0.3rem + 1px);
+		border-radius: 50%;
+		background-color: var(--color);
+		box-shadow: 0 0 10px 1px var(--color);
+		opacity: 0;
+		animation: descend 1.8s ease-in infinite;
+		animation-delay: var(--delay);
+	}
+}
+
+@keyframes descend {
+	0% {
+		transform: translateY(0) scale(0.6);
+		opacity: 0;
+	}
+
+	20% {
+		opacity: 1;
+	}
+
+	80% {
+		opacity: 1;
+	}
+
+	100% {
+		transform: translateY(3rem) scale(1);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cue__container .cue__planet {
+		animation: none;
+		opacity: 1;
+
+		&:nth-child(2) {
+			top: 1.4rem;
+		}
+
+		&:nth-child(3) {
+			top: 2.8rem;
+		}
+	}
+}

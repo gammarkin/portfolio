@@ -4,6 +4,8 @@
 html {
 	overflow-x: clip;
 	scroll-behavior: smooth;
+	scroll-padding-top: 4rem;
+	scroll-snap-type: y proximity;
 }
 
 body {
