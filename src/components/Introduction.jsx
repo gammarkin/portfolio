@@ -12,7 +12,7 @@ export default function Introduction() {
       </h1>
       <p className='intro__text'>
         Full-stack engineer focused on Node.js and TypeScript back ends, system integrations and applied AI.
-        Every planet below is a project. Every station is a company I worked at.
+        Every planet below is a project. Every station is a role I held.
       </p>
     </section>
   )
