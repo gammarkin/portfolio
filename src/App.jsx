@@ -7,9 +7,11 @@ import Stations from './components/Stations'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import useReveal from './utils/useReveal'
+import useSectionScroll from './utils/useSectionScroll'
 
 export default function App() {
   useReveal()
+  useSectionScroll()
 
   return (
     <GalaxyProvider>
