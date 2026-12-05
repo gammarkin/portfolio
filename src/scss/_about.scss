@@ -1,15 +1,13 @@
+@use 'config' as *;
+@use 'mixins' as *;
+
 .about__container {
-	@extend %scroll_component;
-	color: $white-f400;
-	display: flex;
-	flex-direction: column;
-	align-items: self-start;
-	justify-content: center;
-	margin: 2rem;
+	@include section;
 
 	.about__me {
-		font-family: $abt-font;
-		font-size: 2.5rem;
-		margin: 1rem;
+		max-width: 48rem;
+		font-size: 1.15rem;
+		color: $muted-f300;
+		margin-bottom: 1rem;
 	}
 }

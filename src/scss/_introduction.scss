@@ -1,21 +1,30 @@
+@use 'config' as *;
+@use 'mixins' as *;
+
 .intro__container {
-	@extend %scroll_component;
-	background-color: transparent;
-	color: $white-f400;
-}
+	@include section;
+	padding-bottom: 2rem;
 
-.intro__message_container {
-	display: flex;
-	flex-direction: column;
-	user-select: none;
-	justify-content: center;
-}
+	.intro__tag {
+		display: block;
+		font-size: 0.85rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: $gold-f;
+		margin-bottom: 1rem;
+	}
 
-.intro__message {
-	@extend %intro__message;
-	margin: 1rem 2.4rem;
+	.intro__message {
+		font-family: $title-font;
+		font-size: clamp(2.2rem, 6vw, 4rem);
+		font-weight: 700;
+		line-height: 1.05;
+		margin-bottom: 1.5rem;
+	}
 
-	@media screen and (max-width: 768px) {
-		margin: 2rem 0.5rem;
+	.intro__text {
+		max-width: 44rem;
+		color: $muted-f300;
+		font-size: 1.05rem;
 	}
 }

@@ -1,0 +1,197 @@
+@use 'config' as *;
+@use 'mixins' as *;
+
+.stations__container {
+	@include section;
+}
+
+.timeline__container {
+	@include card;
+	margin-bottom: 1.5rem;
+	padding: 1rem 1.25rem;
+
+	.timeline__track {
+		position: relative;
+		height: 6rem;
+	}
+
+	.timeline__bar {
+		position: absolute;
+		height: 1.8rem;
+		display: flex;
+		align-items: center;
+		padding: 0 0.5rem;
+		font-size: 0.7rem;
+		white-space: nowrap;
+		overflow: hidden;
+		border-radius: 0.4rem;
+		color: $space-800;
+		box-sizing: border-box;
+	}
+
+	.timeline__year {
+		position: absolute;
+		bottom: 0;
+		font-size: 0.75rem;
+		color: $quiet-f200;
+	}
+}
+
+.station__container {
+	@include card;
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+	padding: 1.5rem;
+	margin-bottom: 1.5rem;
+	scroll-margin-top: 5rem;
+
+	.station__header {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.station__identity {
+		display: flex;
+		gap: 1rem;
+
+		div {
+			display: flex;
+			flex-direction: column;
+			gap: 0.2rem;
+		}
+	}
+
+	.station__icon {
+		flex: 0 0 2.25rem;
+		height: 2.25rem;
+		border-radius: 0.5rem;
+		transform: rotate(45deg) scale(0.75);
+	}
+
+	.station__name {
+		font-family: $title-font;
+		font-size: 1.6rem;
+		font-weight: 700;
+	}
+
+	.station__role {
+		font-size: 0.85rem;
+		color: $muted-f300;
+	}
+
+	.station__summary {
+		font-size: 0.85rem;
+		color: $quiet-f200;
+	}
+
+	.station__tech {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem;
+		max-width: 34rem;
+		align-content: flex-start;
+	}
+
+	.station__missions {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+		gap: 0.9rem;
+	}
+}
+
+.mission__container {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 1rem;
+	border-radius: 0.75rem;
+	background-color: $space-800;
+	transition: opacity 0.2s ease-in-out;
+
+	&--dim {
+		opacity: 0.35;
+	}
+
+	.mission__top {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.mission__title {
+		font-family: $title-font;
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.mission__role {
+		font-size: 0.7rem;
+		color: $quiet-f200;
+		text-align: right;
+	}
+
+	.mission__line {
+		font-size: 0.85rem;
+		color: $muted-f300;
+	}
+
+	.mission__key {
+		color: $quiet-f200;
+	}
+
+	.mission__result {
+		font-size: 0.85rem;
+		color: $gold-f;
+	}
+}
+
+.hub__container {
+	padding: 1rem;
+	border-radius: 0.75rem;
+	background-color: $space-800;
+
+	.hub__steps {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+		gap: 0.6rem;
+		counter-reset: step;
+	}
+
+	.hub__step {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		padding: 0.7rem;
+		border: 1px solid $orbit-500;
+		border-radius: 0.6rem;
+		background-color: $space-700;
+
+		&::before {
+			counter-increment: step;
+			content: counter(step);
+			font-size: 0.7rem;
+			color: $gold-f;
+		}
+	}
+
+	.hub__title {
+		font-size: 0.85rem;
+		font-weight: 600;
+	}
+
+	.hub__text {
+		font-size: 0.72rem;
+		color: $muted-f300;
+	}
+
+	.hub__caption {
+		margin-top: 0.75rem;
+		font-size: 0.75rem;
+		color: $muted-f300;
+	}
+}

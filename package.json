@@ -1,49 +1,27 @@
 {
 	"name": "portfolio",
 	"homepage": "https://gammarkin.github.io/portfolio/",
-	"version": "0.1.0",
+	"version": "1.0.0",
 	"private": true,
-	"dependencies": {
-		"@react-three/drei": "^9.58.2",
-		"@react-three/fiber": "^8.12.0",
-		"@testing-library/jest-dom": "^5.16.5",
-		"@testing-library/react": "^13.4.0",
-		"@testing-library/user-event": "^13.5.0",
-		"react": "^18.2.0",
-		"react-dom": "^18.2.0",
-		"react-router-dom": "^6.9.0",
-		"react-router-hash-link": "^2.4.3",
-		"react-scripts": "5.0.1",
-		"three": "^0.150.1",
-		"web-vitals": "^2.1.4"
-	},
+	"type": "module",
 	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
 		"predeploy": "npm run build",
-		"deploy": "gh-pages -d build",
-		"start": "react-scripts start",
-		"build": "react-scripts build",
-		"test": "react-scripts test",
-		"eject": "react-scripts eject"
+		"deploy": "gh-pages -d dist"
 	},
-	"eslintConfig": {
-		"extends": [
-			"react-app",
-			"react-app/jest"
-		]
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
+	"dependencies": {
+		"@react-three/drei": "^10.7.9",
+		"@react-three/fiber": "^9.8.2",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"three": "^0.187.0"
 	},
 	"devDependencies": {
-		"gh-pages": "^5.0.0"
+		"@vitejs/plugin-react": "^6.3.1",
+		"gh-pages": "^6.3.0",
+		"sass": "^1.108.2",
+		"vite": "^8.4.1"
 	}
 }

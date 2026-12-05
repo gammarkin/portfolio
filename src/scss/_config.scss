@@ -1,9 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@1,300&display=swap');
-
 $dev-font: 'Roboto Mono', monospace, sans-serif;
+$title-font: 'Space Grotesk', 'Roboto Mono', sans-serif;
 $white-f400: rgb(245, 245, 245);
+$muted-f300: #b4bbd3;
+$quiet-f200: #8a92b2;
 $hack-f: #0f0;
-$black-900: rgb(212, 216, 159);
+$gold-f: #ffd36b;
+$violet-f: #a99cf0;
 $attack-f: #fd3a4a;
-$abt-font: 'Raleway', monospace, sans-serif;
+$space-900: #070a16;
+$space-800: #0b1020;
+$space-700: #141a33;
+$space-600: #1f2747;
+$orbit-500: #2c3463;
+$line-400: #4a5275;
+$mobile: 670px;
