@@ -14,18 +14,10 @@
 		margin-bottom: 1.25rem;
 	}
 
-	.universe__stage {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem;
-	}
-
 	.universe__view {
 		@include card;
 		position: relative;
-		flex: 999 1 32rem;
-		min-width: 0;
-		height: 36rem;
+		height: 38rem;
 		overflow: hidden;
 		background-color: rgba($space-800, 0.6);
 
@@ -35,11 +27,37 @@
 	}
 
 	.universe__layer {
+		position: relative;
 		height: 100%;
 
 		&[hidden] {
 			display: none;
 		}
+	}
+
+	.universe__hint {
+		position: absolute;
+		left: 50%;
+		bottom: 1.25rem;
+		transform: translateX(-50%);
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		padding: 0.55rem 1rem;
+		font-size: 0.85rem;
+		white-space: nowrap;
+		border-radius: 999px;
+		border: 1px solid $orbit-500;
+		background-color: rgba($space-900, 0.8);
+		pointer-events: none;
+	}
+
+	.universe__hint_dot {
+		width: 0.6rem;
+		height: 0.6rem;
+		border-radius: 50%;
+		background-color: $gold-f;
+		animation: pulse 1.6s ease-in-out infinite;
 	}
 
 	.universe__loading {
@@ -104,76 +122,168 @@
 	touch-action: pan-y;
 }
 
+.galaxy__labels {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+
+	.planet__label {
+		pointer-events: auto;
+	}
+}
+
 .planet__label {
-	padding: 0.15rem 0.5rem;
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.2rem 0.55rem 0.2rem 0.25rem;
 	font-size: 0.75rem;
 	white-space: nowrap;
-	border: none;
-	border-radius: 0.4rem;
-	background-color: rgba($space-800, 0.8);
+	border: 1px solid $orbit-500;
+	border-radius: 999px;
+	background-color: rgba($space-800, 0.85);
 	color: $white-f400;
+	transition: border-color 0.2s ease-in-out;
+
+	&:hover {
+		border-color: $gold-f;
+	}
 
 	&--dim {
 		opacity: 0.35;
 	}
 
 	&--picked {
-		outline: 1px solid $gold-f;
+		border-color: $gold-f;
+	}
+
+	.planet__plus {
+		display: grid;
+		place-items: center;
+		width: 1rem;
+		height: 1rem;
+		font-size: 0.75rem;
+		line-height: 1;
+		border-radius: 50%;
+		background-color: $gold-f;
+		color: $space-800;
 	}
 }
 
 .panel__container {
-	@include card;
-	flex: 1 1 20rem;
+	position: absolute;
+	left: 1.25rem;
+	bottom: 1.25rem;
+	z-index: 20;
+	width: min(24rem, calc(100% - 2.5rem));
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
-	padding: 1.5rem;
-	align-self: flex-start;
+	padding: 1.25rem;
+	box-sizing: border-box;
+	border-radius: 1rem;
+	border: 1px solid $orbit-500;
+	background-color: rgba($space-700, 0.92);
+	backdrop-filter: blur(6px);
+	animation: rise 0.35s ease-out;
 
-	&--empty {
-		justify-content: center;
+	.panel__planet {
+		position: absolute;
+		top: -1.5rem;
+		right: 1.5rem;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 50%;
+		background: radial-gradient(circle at 30% 30%, #ffffff66, var(--planet) 55%, #00000066);
+		box-shadow: 0 0 24px 2px var(--planet);
 	}
 
-	.panel__top {
+	.panel__body {
 		display: flex;
-		justify-content: space-between;
-		align-items: center;
+		flex-direction: column;
+		gap: 0.75rem;
 	}
 
 	.panel__kind {
-		font-size: 0.8rem;
+		font-size: 0.75rem;
 		letter-spacing: 0.15em;
 		text-transform: uppercase;
-		color: $gold-f;
-	}
-
-	.panel__close {
-		width: 2.75rem;
-		height: 2.75rem;
-		font-size: 1.5rem;
-		border: none;
-		background: none;
+		color: var(--planet);
 	}
 
 	.panel__name {
 		font-family: $title-font;
-		font-size: 2rem;
+		font-size: 1.8rem;
 		font-weight: 700;
+		line-height: 1.1;
 	}
 
 	.panel__description {
 		color: $muted-f300;
+		font-size: 0.9rem;
 	}
 
 	.panel__tech {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.4rem;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.panel__back {
+		align-self: flex-start;
+		margin-bottom: 0.75rem;
+		padding: 0.3rem 0.7rem;
+		border-radius: 999px;
+		border: 1px solid $line-400;
+		background: none;
+		color: $muted-f300;
+		font: inherit;
+		font-size: 0.75rem;
+		cursor: pointer;
+
+		&:hover {
+			border-color: var(--planet);
+			color: $white-f400;
+		}
+	}
+
+	.panel__skills {
+		margin-bottom: -0.4rem;
+		font-size: 0.7rem;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: $muted-f300;
 	}
 
 	.panel__links {
 		display: flex;
-		gap: 0.75rem;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 0.25rem;
+	}
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba($gold-f, 0.6);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px rgba($gold-f, 0);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(1rem);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.panel__container,
+	.universe__hint_dot {
+		animation: none;
 	}
 }

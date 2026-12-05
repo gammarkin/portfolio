@@ -8,7 +8,7 @@ import useGalaxy from '../utils/useGalaxy'
 const Galaxy = lazy(() => import('./Galaxy'))
 
 export default function Universe() {
-  const { mode } = useGalaxy()
+  const { mode, picked } = useGalaxy()
 
   return (
     <section className='universe__container' id='universe'>
@@ -17,16 +17,24 @@ export default function Universe() {
         <SkillFilter />
       </div>
 
-      <div className='universe__stage'>
-        <div className='universe__view'>
-          <div className='universe__layer' hidden={mode !== 'map'}>
-            <Suspense fallback={<div className='universe__loading'>Loading the universe...</div>}>
-              <Galaxy active={mode === 'map'} />
-            </Suspense>
-          </div>
-          {mode === 'log' && <Logbook />}
+      <div className='universe__view'>
+        <div className='universe__layer' hidden={mode !== 'map'}>
+          <Suspense fallback={<div className='universe__loading'>Loading the universe...</div>}>
+            <Galaxy active={mode === 'map'} />
+          </Suspense>
         </div>
-        <ProjectPanel />
+        {mode === 'log' && <Logbook />}
+
+        {picked ? (
+          <ProjectPanel />
+        ) : (
+          mode === 'map' && (
+            <span className='universe__hint'>
+              <span className='universe__hint_dot' aria-hidden='true' />
+              Click a planet to explore
+            </span>
+          )
+        )}
       </div>
     </section>
   )

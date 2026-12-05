@@ -63,7 +63,10 @@ button {
 	padding: 0 1rem;
 	border-radius: 0.5rem;
 	border: 1px solid $line-400;
+	background: none;
 	color: $white-f400;
+	font: inherit;
+	cursor: pointer;
 
 	&:hover {
 		border-color: $gold-f;
