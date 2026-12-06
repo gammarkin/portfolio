@@ -92,7 +92,7 @@ const experience = [
     role: 'Software Engineer',
     period: 'May 2023 – Jul 2024',
     from: 2023.33,
-    color: '#c1440e',
+    color: '#e0703f',
     tech: ['Python', 'Flask', 'FastAPI', 'Django'],
     missions: [
       {

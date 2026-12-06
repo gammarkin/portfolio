@@ -6,8 +6,7 @@ import yearsOfExperience from '../utils/yearsOfExperience'
 export default function Stations() {
   return (
     <section className='stations__container' id='experience'>
-      <span className='section__tag' data-reveal>Space stations</span>
-      <h2 className='section__title' data-reveal style={{ '--delay': '0.1s' }}>{yearsOfExperience()}+ years of missions</h2>
+      <h2 className='section__title' data-reveal style={{ '--delay': '0.1s' }}>Space stations: {yearsOfExperience()}+ years of missions</h2>
 
       <ol className='route__container'>
         {experience.map((station) => (

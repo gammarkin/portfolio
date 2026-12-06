@@ -2,6 +2,7 @@
 @use 'mixins' as *;
 
 html {
+	scrollbar-color: $orbit-500 $space-900;
 	overflow-x: clip;
 	scroll-behavior: smooth;
 	scroll-padding-top: 4rem;
@@ -27,18 +28,25 @@ button {
 	cursor: pointer;
 }
 
+::selection {
+	background-color: $gold-f;
+	color: $space-900;
+}
+
+p,
+figcaption {
+	text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
+
 :focus-visible {
 	outline: 2px solid $gold-f;
 	outline-offset: 2px;
-}
-
-.section__tag {
-	display: block;
-	font-size: 0.8rem;
-	letter-spacing: 0.2em;
-	text-transform: uppercase;
-	color: $gold-f;
-	margin-bottom: 0.75rem;
 }
 
 .section__title {

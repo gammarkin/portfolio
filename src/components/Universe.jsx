@@ -31,7 +31,7 @@ export default function Universe() {
         ) : (
           mode === 'map' && (
             <span className='universe__hint'>
-              <span className='universe__hint_dot' aria-hidden='true' />
+              <span className='universe__hint_plus' aria-hidden='true'>+</span>
               Click a planet to explore
             </span>
           )

@@ -11,16 +11,28 @@
 	box-sizing: border-box;
 	text-align: center;
 
+	.contact__title {
+		font-family: $title-font;
+		font-size: clamp(2rem, 5vw, 3.4rem);
+		font-weight: 700;
+		line-height: 1.1;
+		margin-bottom: 1.25rem;
+	}
+
 	.contact__msg {
-		font-size: 1.4rem;
+		font-size: 1.15rem;
+		color: $muted-f300;
 		margin-bottom: 1rem;
 
 		.contact__email {
-			color: $hack-f;
-			transition: color 0.3s ease-in-out;
+			color: $gold-f;
+			text-decoration: underline;
+			text-underline-offset: 0.25em;
+			text-decoration-color: rgba($gold-f, 0.4);
+			transition: text-decoration-color 0.3s ease;
 
 			&:hover {
-				color: $attack-f;
+				text-decoration-color: $gold-f;
 			}
 		}
 	}
@@ -32,10 +44,15 @@
 
 		.contact__icon {
 			width: 2.5rem;
-			transition: transform 0.3s ease-in-out;
+			filter: invert(0.9);
+			opacity: 0.8;
+			transition:
+				transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+				opacity 0.3s ease;
 
 			&:hover {
-				transform: scale(1.2);
+				transform: translateY(-3px);
+				opacity: 1;
 			}
 		}
 	}
