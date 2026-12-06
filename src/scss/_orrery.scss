@@ -24,8 +24,8 @@
 		left: 50%;
 		width: var(--size);
 		aspect-ratio: 1;
+		margin-top: calc(var(--size) / -2);
 		margin-left: calc(var(--size) / -2);
-		transform: translateY(-50%);
 		border: 1px dashed rgba($line-400, 0.6);
 		border-radius: 50%;
 		pointer-events: none;
