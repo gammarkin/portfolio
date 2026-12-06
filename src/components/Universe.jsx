@@ -3,7 +3,6 @@ import ModeTabs from './ModeTabs'
 import SkillFilter from './SkillFilter'
 import ProjectPanel from './ProjectPanel'
 import Logbook from './Logbook'
-import ScrollCue from './ScrollCue'
 import useGalaxy from '../utils/useGalaxy'
 
 const Galaxy = lazy(() => import('./Galaxy'))
@@ -36,7 +35,6 @@ export default function Universe() {
             </span>
           )
         )}
-        <ScrollCue href='#experience' label='Missions' />
       </div>
     </section>
   )

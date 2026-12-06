@@ -10,15 +10,8 @@
 	align-content: center;
 	gap: 3rem;
 	min-height: calc(100svh - 4rem);
-	padding-bottom: 7rem;
+	padding-bottom: 3rem;
 	box-sizing: border-box;
-
-	.cue__container {
-		position: absolute;
-		left: 50%;
-		bottom: 1.5rem;
-		transform: translateX(-50%);
-	}
 
 	.intro__message {
 		font-family: $title-font;
@@ -59,10 +52,6 @@
 		.starmap__container {
 			order: -1;
 			width: min(13rem, 56vw);
-		}
-
-		.cue__container {
-			display: none;
 		}
 	}
 }
